@@ -11,30 +11,54 @@
 
   <!-- Cabeçalho -->
   <header class="bg-slate-800 border-b border-slate-700 p-4 sticky top-0 z-20">
-    <div class="max-w-4xl mx-auto flex justify-between items-center">
-      <h1 class="text-xl font-bold text-emerald-400">Campanha Premiada</h1>
-      <button onclick="toggleAdminModal()" class="text-xs bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded text-slate-300">
+    <div class="max-w-5xl mx-auto flex justify-between items-center">
+      <div>
+        <h1 class="text-xl font-bold text-emerald-400">Campanha Premiada</h1>
+        <p class="text-[11px] text-slate-400">Escolha um produto, selecione suas cotas e finalize via WhatsApp</p>
+      </div>
+      <button onclick="toggleAdminModal()" class="text-xs bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded text-slate-300 font-semibold">
         Área do Operador
       </button>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto p-4 pb-32">
-    <!-- Seleção de Produto -->
-    <div id="lista-produtos" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"></div>
+  <main class="max-w-5xl mx-auto p-4 pb-32 space-y-8">
+    <!-- Vitrine de Produtos -->
+    <section>
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">Produtos Disponíveis</h2>
+        <span id="contador-campanhas" class="text-xs text-slate-400"></span>
+      </div>
+      <div id="lista-produtos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
 
     <!-- Área Principal do Produto Selecionado -->
-    <div id="area-produto" class="hidden bg-slate-800 rounded-xl overflow-hidden border border-slate-700 shadow-xl">
+    <section id="area-produto" class="hidden bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
       <div class="md:flex">
-        <img id="prod-img" src="" alt="Produto" class="w-full md:w-1/2 h-64 md:h-auto object-cover">
-        <div class="p-6 flex flex-col justify-between md:w-1/2">
+        <div class="md:w-1/2 bg-slate-950 flex items-center justify-center">
+          <img id="prod-img" src="" alt="Produto" class="w-full h-72 md:h-80 object-cover">
+        </div>
+        <div class="p-6 flex flex-col justify-between md:w-1/2 space-y-4">
           <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span id="prod-badge-status" class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                CAMPANHA ATIVA
+              </span>
+              <span id="prod-total-info" class="text-xs text-slate-400"></span>
+            </div>
             <h2 id="prod-titulo" class="text-2xl font-bold text-white mb-2"></h2>
-            <p id="prod-desc" class="text-slate-400 text-sm mb-4"></p>
+            <p id="prod-desc" class="text-slate-400 text-sm"></p>
           </div>
-          <div class="bg-slate-900/80 p-4 rounded-lg border border-slate-700">
-            <span class="text-xs text-slate-400 uppercase">Valor por número</span>
-            <div id="prod-valor" class="text-2xl font-extrabold text-emerald-400"></div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-700">
+              <span class="text-[11px] text-slate-400 uppercase block">Valor da Cota</span>
+              <div id="prod-valor" class="text-xl font-extrabold text-emerald-400 mt-0.5"></div>
+            </div>
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-700">
+              <span class="text-[11px] text-slate-400 uppercase block">Quantidade Restante</span>
+              <div id="prod-restantes" class="text-xl font-extrabold text-amber-400 mt-0.5"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -42,26 +66,30 @@
       <!-- Legenda e Controles -->
       <div class="p-6 border-t border-slate-700">
         <div class="flex flex-wrap gap-4 justify-between items-center mb-4">
-          <div class="flex gap-3 text-xs">
-            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-700 inline-block"></span> Livre</span>
-            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Selecionado</span>
-            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> Reservado</span>
-            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span> Pago</span>
+          <div class="flex flex-wrap gap-3 text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-700 inline-block"></span> Livre</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Selecionado</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> Reservado</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span> Pago</span>
           </div>
-          <button onclick="selecionarAleatorio()" class="text-xs bg-indigo-600 hover:bg-indigo-500 px-3 py-1.5 rounded font-semibold">
+          <button id="btn-aleatorio" onclick="selecionarAleatorio()" class="text-xs bg-indigo-600 hover:bg-indigo-500 px-3.5 py-2 rounded-lg font-semibold">
             +1 Número Aleatório
           </button>
+        </div>
+
+        <div id="aviso-concluida" class="hidden mb-4 p-3 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-semibold">
+          Esta campanha foi concluída pelo operador. Novas reservas estão encerradas.
         </div>
 
         <!-- Grade de Números -->
         <div id="grade-numeros" class="grid grid-cols-5 sm:grid-cols-10 gap-2 max-h-96 overflow-y-auto p-1"></div>
       </div>
-    </div>
+    </section>
   </main>
 
   <!-- Barra Flutuante de Checkout -->
   <div id="barra-checkout" class="hidden fixed bottom-0 left-0 right-0 bg-slate-800 border-t border-emerald-500/40 p-4 shadow-2xl z-30">
-    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
       <div>
         <div class="text-sm text-slate-300">
           Selecionados: <span id="qtd-selecionados" class="font-bold text-white">0</span> número(s)
@@ -97,9 +125,57 @@
     </div>
   </div>
 
+  <!-- Modal Editar Produto -->
+  <div id="modal-editar-produto" class="hidden fixed inset-0 bg-black/85 flex items-center justify-center p-4 z-50">
+    <div class="bg-slate-800 border border-slate-700 rounded-xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+        <h3 class="text-base font-bold text-sky-400">Editar Produto</h3>
+        <button onclick="fecharModalEditar()" class="text-slate-400 hover:text-white text-sm">Fechar [X]</button>
+      </div>
+
+      <input id="edit-prod-id" type="hidden">
+
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">Título do Produto</label>
+        <input id="edit-titulo" type="text" class="w-full bg-slate-900 border border-slate-700 rounded p-2.5 text-sm">
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Valor da Cota (R$)</label>
+          <input id="edit-valor" type="number" step="0.01" class="w-full bg-slate-900 border border-slate-700 rounded p-2.5 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Status da Campanha</label>
+          <select id="edit-status" class="w-full bg-slate-900 border border-slate-700 rounded p-2.5 text-sm">
+            <option value="ativo">Ativa</option>
+            <option value="concluido">Concluída</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">Descrição</label>
+        <input id="edit-desc" type="text" class="w-full bg-slate-900 border border-slate-700 rounded p-2.5 text-sm">
+      </div>
+
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">Trocar Imagem (opcional)</label>
+        <input id="edit-img-file" type="file" accept="image/*" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-xs text-slate-300">
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="fecharModalEditar()" class="px-4 py-2 text-xs text-slate-400 hover:text-white">Cancelar</button>
+        <button id="btn-salvar-edicao" onclick="salvarEdicaoProduto()" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-5 py-2 rounded text-xs">
+          Salvar Alterações
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Painel do Operador -->
   <div id="modal-admin" class="hidden fixed inset-0 bg-black/85 flex items-center justify-center p-4 z-50 overflow-y-auto">
-    <div class="bg-slate-800 border border-slate-700 rounded-xl max-w-3xl w-full p-6 my-8 max-h-[90vh] overflow-y-auto">
+    <div class="bg-slate-800 border border-slate-700 rounded-xl max-w-4xl w-full p-6 my-8 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-4">
         <h3 class="text-lg font-bold text-emerald-400">Painel do Operador</h3>
         <button onclick="toggleAdminModal()" class="text-slate-400 hover:text-white text-sm">Fechar [X]</button>
@@ -127,6 +203,15 @@
           <button id="btn-criar-produto" onclick="criarProduto()" class="mt-3 bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded text-xs font-bold">
             Enviar Imagem e Criar Campanha
           </button>
+        </div>
+
+        <!-- Gerenciar Produtos Lançados (Editar, Concluir, Excluir) -->
+        <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
+          <div class="flex justify-between items-center mb-3">
+            <h4 class="font-bold text-sm text-slate-200">Produtos Lançados</h4>
+            <button onclick="carregarProdutos()" class="text-xs text-emerald-400 underline">Atualizar Produtos</button>
+          </div>
+          <div id="lista-produtos-admin" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
         </div>
 
         <!-- Gestão de Reservas e Pagamentos em Lote por Cliente -->
@@ -161,51 +246,124 @@
       await carregarProdutos();
     };
 
+    function formatarMoeda(valor) {
+      return `R$ ${Number(valor || 0).toFixed(2).replace('.', ',')}`;
+    }
+
+    function ehCampanhaAtiva(p) {
+      return (p.status || (p.ativo === false ? 'concluido' : 'ativo')) === 'ativo';
+    }
+
     async function carregarProdutos() {
-      const { data, error } = await sb.from('produtos').select('*').eq('ativo', true).order('criado_em', { ascending: false });
+      const { data, error } = await sb.from('produtos').select('*').order('criado_em', { ascending: false });
       if (error) return console.error(error);
       produtos = data || [];
 
       const container = document.getElementById('lista-produtos');
+      const contador = document.getElementById('contador-campanhas');
       container.innerHTML = '';
 
       if (produtos.length === 0) {
-        container.innerHTML = '<p class="text-slate-400 text-sm">Nenhuma campanha ativa no momento.</p>';
+        contador.innerText = '0 campanhas';
+        container.innerHTML = '<p class="text-slate-400 text-sm col-span-full">Nenhum produto lançado no momento.</p>';
+        document.getElementById('area-produto').classList.add('hidden');
+        produtoAtual = null;
         return;
       }
 
+      const ativas = produtos.filter(ehCampanhaAtiva).length;
+      contador.innerText = `${ativas} ativa(s) de ${produtos.length} campanha(s)`;
+
+      const { data: todosNumeros } = await sb.from('numeros').select('produto_id, status');
+      const contagemPorProduto = {};
+      (todosNumeros || []).forEach(n => {
+        if (!contagemPorProduto[n.produto_id]) {
+          contagemPorProduto[n.produto_id] = { total: 0, disponiveis: 0 };
+        }
+        contagemPorProduto[n.produto_id].total += 1;
+        if (n.status === 'disponivel') {
+          contagemPorProduto[n.produto_id].disponiveis += 1;
+        }
+      });
+
       produtos.forEach(p => {
+        const ativa = ehCampanhaAtiva(p);
+        const infoNum = contagemPorProduto[p.id] || { total: p.total_numeros, disponiveis: p.total_numeros };
+        const selecionado = produtoAtual && produtoAtual.id === p.id;
+
         const card = document.createElement('div');
-        card.className = 'bg-slate-800 border border-slate-700 p-3 rounded-lg flex items-center gap-3 cursor-pointer hover:border-emerald-500 transition';
+        card.className = `bg-slate-800 rounded-xl overflow-hidden border transition flex flex-col justify-between cursor-pointer ${
+          selecionado ? 'border-emerald-400 ring-2 ring-emerald-500/40' : 'border-slate-700 hover:border-slate-500'
+        }`;
         card.onclick = () => selecionarProduto(p);
+
         card.innerHTML = `
-          <img src="${p.imagem_url}" class="w-16 h-16 rounded object-cover">
           <div>
-            <h3 class="font-bold text-sm">${p.titulo}</h3>
-            <span class="text-xs text-emerald-400 font-semibold">R$ ${Number(p.valor_numero).toFixed(2).replace('.', ',')} / cota</span>
+            <div class="relative h-44 bg-slate-950">
+              <img src="${p.imagem_url}" alt="${p.titulo}" class="w-full h-full object-cover">
+              <span class="absolute top-2.5 right-2.5 text-[11px] font-bold px-2.5 py-1 rounded ${
+                ativa ? 'bg-emerald-500 text-slate-950' : 'bg-amber-500 text-slate-950'
+              }">${ativa ? 'ATIVA' : 'CONCLUÍDA'}</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-base text-white line-clamp-1">${p.titulo}</h3>
+              <p class="text-xs text-slate-400 mt-1 line-clamp-2">${p.descricao || 'Sem descrição adicional.'}</p>
+            </div>
+          </div>
+          <div class="px-4 py-3 bg-slate-900/80 border-t border-slate-700/80 flex items-center justify-between text-xs">
+            <div>
+              <span class="text-slate-400 block">Valor da cota</span>
+              <span class="text-sm font-extrabold text-emerald-400">${formatarMoeda(p.valor_numero)}</span>
+            </div>
+            <div class="text-right">
+              <span class="text-slate-400 block">Restantes</span>
+              <span class="text-sm font-bold text-amber-400">${infoNum.disponiveis} / ${infoNum.total}</span>
+            </div>
           </div>
         `;
         container.appendChild(card);
       });
 
-      selecionarProduto(produtos[0]);
+      renderizarListaProdutosAdmin();
+
+      const alvo = produtoAtual
+        ? (produtos.find(x => x.id === produtoAtual.id) || produtos[0])
+        : (produtos.find(ehCampanhaAtiva) || produtos[0]);
+
+      await selecionarProduto(alvo, false);
     }
 
-    async function selecionarProduto(produto) {
+    async function selecionarProduto(produto, recarregarCards = true) {
       produtoAtual = produto;
       selecionados.clear();
       atualizarBarraCheckout();
 
+      const ativa = ehCampanhaAtiva(produto);
       document.getElementById('area-produto').classList.remove('hidden');
       document.getElementById('prod-img').src = produto.imagem_url;
       document.getElementById('prod-titulo').innerText = produto.titulo;
       document.getElementById('prod-desc').innerText = produto.descricao || '';
-      document.getElementById('prod-valor').innerText = `R$ ${Number(produto.valor_numero).toFixed(2).replace('.', ',')}`;
+      document.getElementById('prod-valor').innerText = formatarMoeda(produto.valor_numero);
+
+      const badge = document.getElementById('prod-badge-status');
+      badge.innerText = ativa ? 'CAMPANHA ATIVA' : 'CAMPANHA CONCLUÍDA';
+      badge.className = ativa
+        ? 'text-[11px] font-bold px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+        : 'text-[11px] font-bold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30';
+
+      document.getElementById('aviso-concluida').classList.toggle('hidden', ativa);
+      document.getElementById('btn-aleatorio').disabled = !ativa;
+      document.getElementById('btn-aleatorio').classList.toggle('opacity-40', !ativa);
+      document.getElementById('btn-aleatorio').classList.toggle('cursor-not-allowed', !ativa);
 
       await carregarNumeros();
+      if (recarregarCards) {
+        await carregarProdutos();
+      }
     }
 
     async function carregarNumeros() {
+      if (!produtoAtual) return;
       const { data, error } = await sb
         .from('numeros')
         .select('*')
@@ -213,18 +371,24 @@
         .order('numero', { ascending: true });
 
       if (error) return console.error(error);
-      numerosCache = data;
+      numerosCache = data || [];
+
+      const restantes = numerosCache.filter(n => n.status === 'disponivel').length;
+      document.getElementById('prod-restantes').innerText = `${restantes} restante(s)`;
+      document.getElementById('prod-total-info').innerText = `Total de cotas: ${numerosCache.length}`;
+
       renderizarGrade();
     }
 
     function formatarNumero(num) {
-      const padLength = Math.max(2, String(produtoAtual.total_numeros - 1).length);
+      const padLength = Math.max(2, String((produtoAtual?.total_numeros || 100) - 1).length);
       return String(num).padStart(padLength, '0');
     }
 
     function renderizarGrade() {
       const grade = document.getElementById('grade-numeros');
       grade.innerHTML = '';
+      const ativa = produtoAtual && ehCampanhaAtiva(produtoAtual);
 
       numerosCache.forEach(item => {
         const btn = document.createElement('button');
@@ -239,6 +403,9 @@
           btn.className += 'bg-amber-500 text-slate-950 cursor-not-allowed';
           btn.disabled = true;
           btn.title = `Reservado - ${item.cliente_nome}`;
+        } else if (!ativa) {
+          btn.className += 'bg-slate-700/50 text-slate-400 cursor-not-allowed';
+          btn.disabled = true;
         } else if (selecionados.has(item.numero)) {
           btn.className += 'bg-emerald-500 text-slate-950 ring-2 ring-white';
           btn.onclick = () => toggleNumero(item.numero);
@@ -252,6 +419,7 @@
     }
 
     function toggleNumero(num) {
+      if (!produtoAtual || !ehCampanhaAtiva(produtoAtual)) return;
       if (selecionados.has(num)) {
         selecionados.delete(num);
       } else {
@@ -262,6 +430,7 @@
     }
 
     function selecionarAleatorio() {
+      if (!produtoAtual || !ehCampanhaAtiva(produtoAtual)) return;
       const disponiveis = numerosCache.filter(n => n.status === 'disponivel' && !selecionados.has(n.numero));
       if (disponiveis.length === 0) return alert('Não há mais números disponíveis.');
       const sorteado = disponiveis[Math.floor(Math.random() * disponiveis.length)];
@@ -271,14 +440,14 @@
     function atualizarBarraCheckout() {
       const barra = document.getElementById('barra-checkout');
       const qtd = selecionados.size;
-      if (qtd === 0) {
+      if (qtd === 0 || !produtoAtual || !ehCampanhaAtiva(produtoAtual)) {
         barra.classList.add('hidden');
         return;
       }
       barra.classList.remove('hidden');
       const total = qtd * Number(produtoAtual.valor_numero);
       document.getElementById('qtd-selecionados').innerText = qtd;
-      document.getElementById('valor-total').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+      document.getElementById('valor-total').innerText = formatarMoeda(total);
     }
 
     function abrirModalCheckout() {
@@ -321,7 +490,7 @@
         selecionados.clear();
         atualizarBarraCheckout();
         fecharModalCheckout();
-        await carregarNumeros();
+        await carregarProdutos();
         return;
       }
 
@@ -339,7 +508,7 @@
       selecionados.clear();
       atualizarBarraCheckout();
       fecharModalCheckout();
-      await carregarNumeros();
+      await carregarProdutos();
 
       window.open(`https://wa.me/${WHATSAPP_OPERADOR}?text=${mensagem}`, '_blank');
     }
@@ -355,6 +524,7 @@
         if (session) {
           document.getElementById('admin-login').classList.add('hidden');
           document.getElementById('admin-painel').classList.remove('hidden');
+          renderizarListaProdutosAdmin();
           carregarReservasAdmin();
         }
       }
@@ -368,6 +538,7 @@
 
       document.getElementById('admin-login').classList.add('hidden');
       document.getElementById('admin-painel').classList.remove('hidden');
+      renderizarListaProdutosAdmin();
       carregarReservasAdmin();
     }
 
@@ -409,9 +580,9 @@
       try {
         const imagem_url = await uploadImagemProduto(arquivo);
 
-        const { error } = await sb.from('produtos').insert([{
-          titulo, imagem_url, valor_numero, total_numeros, descricao
-        }]);
+        const { data: inserido, error } = await sb.from('produtos').insert([{
+          titulo, imagem_url, valor_numero, total_numeros, descricao, ativo: true, status: 'ativo'
+        }]).select().single();
 
         if (error) throw error;
 
@@ -421,6 +592,7 @@
         document.getElementById('new-qtd').value = '';
         document.getElementById('new-desc').value = '';
 
+        if (inserido) produtoAtual = inserido;
         alert('Imagem enviada e campanha criada com sucesso!');
         await carregarProdutos();
       } catch (err) {
@@ -431,8 +603,136 @@
       }
     }
 
+    function renderizarListaProdutosAdmin() {
+      const container = document.getElementById('lista-produtos-admin');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (!produtos || produtos.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-400">Nenhum produto cadastrado.</p>';
+        return;
+      }
+
+      produtos.forEach(p => {
+        const ativa = ehCampanhaAtiva(p);
+        const row = document.createElement('div');
+        row.className = 'flex flex-wrap justify-between items-center bg-slate-800 p-2.5 rounded-lg border border-slate-700 gap-2 text-xs';
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <img src="${p.imagem_url}" class="w-10 h-10 rounded object-cover">
+            <div>
+              <div class="font-bold text-white">${p.titulo}</div>
+              <div class="text-slate-400">${formatarMoeda(p.valor_numero)} • ${p.total_numeros} cotas • <span class="${ativa ? 'text-emerald-400' : 'text-amber-400'} font-semibold">${ativa ? 'Ativa' : 'Concluída'}</span></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="abrirModalEditar('${p.id}')" class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1 rounded font-bold">Editar</button>
+            ${ativa
+              ? `<button onclick="concluirProduto('${p.id}')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-2.5 py-1 rounded font-bold">Concluir</button>`
+              : `<button onclick="reativarProduto('${p.id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded font-bold">Reativar</button>`
+            }
+            <button onclick="excluirProduto('${p.id}')" class="bg-rose-700 hover:bg-rose-600 text-white px-2.5 py-1 rounded font-bold">Excluir</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function abrirModalEditar(id) {
+      const p = produtos.find(item => item.id === id);
+      if (!p) return;
+
+      document.getElementById('edit-prod-id').value = p.id;
+      document.getElementById('edit-titulo').value = p.titulo || '';
+      document.getElementById('edit-valor').value = p.valor_numero || 0;
+      document.getElementById('edit-status').value = ehCampanhaAtiva(p) ? 'ativo' : 'concluido';
+      document.getElementById('edit-desc').value = p.descricao || '';
+      document.getElementById('edit-img-file').value = '';
+
+      document.getElementById('modal-editar-produto').classList.remove('hidden');
+    }
+
+    function fecharModalEditar() {
+      document.getElementById('modal-editar-produto').classList.add('hidden');
+    }
+
+    async function salvarEdicaoProduto() {
+      const id = document.getElementById('edit-prod-id').value;
+      const titulo = document.getElementById('edit-titulo').value.trim();
+      const valor_numero = parseFloat(document.getElementById('edit-valor').value);
+      const status = document.getElementById('edit-status').value;
+      const descricao = document.getElementById('edit-desc').value.trim();
+      const arquivo = document.getElementById('edit-img-file').files[0];
+
+      if (!titulo || isNaN(valor_numero)) {
+        return alert('Informe o título e o valor da cota.');
+      }
+
+      const btn = document.getElementById('btn-salvar-edicao');
+      btn.disabled = true;
+      btn.innerText = 'Salvando...';
+
+      try {
+        const updatePayload = {
+          titulo,
+          valor_numero,
+          descricao,
+          status,
+          ativo: status === 'ativo'
+        };
+
+        if (arquivo) {
+          updatePayload.imagem_url = await uploadImagemProduto(arquivo);
+        }
+
+        const { error } = await sb.from('produtos').update(updatePayload).eq('id', id);
+        if (error) throw error;
+
+        fecharModalEditar();
+        alert('Produto atualizado com sucesso!');
+        await carregarProdutos();
+      } catch (err) {
+        alert('Erro ao editar produto: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Salvar Alterações';
+      }
+    }
+
+    async function concluirProduto(id) {
+      if (!confirm('Marcar este produto como concluído? Novas reservas serão bloqueadas.')) return;
+      const { error } = await sb.from('produtos').update({ status: 'concluido', ativo: false }).eq('id', id);
+      if (error) return alert('Erro ao concluir produto: ' + error.message);
+      await carregarProdutos();
+    }
+
+    async function reativarProduto(id) {
+      const { error } = await sb.from('produtos').update({ status: 'ativo', ativo: true }).eq('id', id);
+      if (error) return alert('Erro ao reativar produto: ' + error.message);
+      await carregarProdutos();
+    }
+
+    async function excluirProduto(id) {
+      if (!confirm('Tem certeza que deseja excluir este produto e todas as cotas vinculadas? Esta ação não pode ser desfeita.')) return;
+      const { error } = await sb.from('produtos').delete().eq('id', id);
+      if (error) return alert('Erro ao excluir produto: ' + error.message);
+
+      if (produtoAtual && produtoAtual.id === id) {
+        produtoAtual = null;
+      }
+      alert('Produto excluído com sucesso.');
+      await carregarProdutos();
+      await carregarReservasAdmin();
+    }
+
     async function carregarReservasAdmin() {
-      if (!produtoAtual) return;
+      const container = document.getElementById('lista-reservas-admin');
+      if (!container) return;
+      if (!produtoAtual) {
+        container.innerHTML = '<p class="text-xs text-slate-400">Selecione ou cadastre um produto para ver as reservas.</p>';
+        return;
+      }
+
       const { data, error } = await sb
         .from('numeros')
         .select('*')
@@ -442,7 +742,6 @@
 
       if (error) return console.error(error);
 
-      const container = document.getElementById('lista-reservas-admin');
       container.innerHTML = '';
 
       if (!data || data.length === 0) {
@@ -511,8 +810,8 @@
 
       if (error) return alert('Erro ao confirmar Pix em lote: ' + error.message);
 
+      await carregarProdutos();
       await carregarReservasAdmin();
-      await carregarNumeros();
     }
 
     async function liberarLote(idsCsv) {
@@ -526,8 +825,8 @@
 
       if (error) return alert('Erro ao liberar números em lote: ' + error.message);
 
+      await carregarProdutos();
       await carregarReservasAdmin();
-      await carregarNumeros();
     }
   </script>
 </body>
