@@ -311,7 +311,12 @@
       btn.disabled = false;
       btn.innerText = 'Reservar e Abrir WhatsApp';
 
-      if (error || !sucesso) {
+      if (error) {
+        alert('Erro ao reservar: ' + error.message);
+        return;
+      }
+
+      if (!sucesso) {
         alert('Ops! Um ou mais números escolhidos acabaram de ser reservados por outro cliente. Atualizando grade...');
         selecionados.clear();
         atualizarBarraCheckout();
@@ -445,7 +450,6 @@
         return;
       }
 
-      // Agrupa por cliente + telefone para facilitar baixa em lote
       const grupos = new Map();
       data.forEach(item => {
         const chave = `${item.cliente_nome || 'Sem nome'}__${item.cliente_whatsapp || ''}`;
