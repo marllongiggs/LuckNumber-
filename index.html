@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Cotas e Reservas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+
+  <!-- Cabeçalho -->
+  <header class="bg-slate-800 border-b border-slate-700 p-4 sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto flex justify-between items-center">
+      <h1 class="text-xl font-bold text-emerald-400">Campanha Premiada</h1>
+      <button onclick="toggleAdminModal()" class="text-xs bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded text-slate-300">
+        Área do Operador
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-4 pb-32">
+    <!-- Seleção de Produto -->
+    <div id="lista-produtos" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"></div>
+
+    <!-- Área Principal do Produto Selecionado -->
+    <div id="area-produto" class="hidden bg-slate-800 rounded-xl overflow-hidden border border-slate-700 shadow-xl">
+      <div class="md:flex">
+        <img id="prod-img" src="" alt="Produto" class="w-full md:w-1/2 h-64 md:h-auto object-cover">
+        <div class="p-6 flex flex-col justify-between md:w-1/2">
+          <div>
+            <h2 id="prod-titulo" class="text-2xl font-bold text-white mb-2"></h2>
+            <p id="prod-desc" class="text-slate-400 text-sm mb-4"></p>
+          </div>
+          <div class="bg-slate-900/80 p-4 rounded-lg border border-slate-700">
+            <span class="text-xs text-slate-400 uppercase">Valor por número</span>
+            <div id="prod-valor" class="text-2xl font-extrabold text-emerald-400"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legenda e Controles -->
+      <div class="p-6 border-t border-slate-700">
+        <div class="flex flex-wrap gap-4 justify-between items-center mb-4">
+          <div class="flex gap-3 text-xs">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-700 inline-block"></span> Livre</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Selecionado</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> Reservado</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span> Pago</span>
+          </div>
+          <button onclick="selecionarAleatorio()" class="text-xs bg-indigo-600 hover:bg-indigo-500 px-3 py-1.5 rounded font-semibold">
+            +1 Número Aleatório
+          </button>
+        </div>
+
+        <!-- Grade de Números -->
+        <div id="grade-numeros" class="grid grid-cols-5 sm:grid-cols-10 gap-2 max-h-96 overflow-y-auto p-1"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Barra Flutuante de Checkout -->
+  <div id="barra-checkout" class="hidden fixed bottom-0 left-0 right-0 bg-slate-800 border-t border-emerald-500/40 p-4 shadow-2xl z-30">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+      <div>
+        <div class="text-sm text-slate-300">
+          Selecionados: <span id="qtd-selecionados" class="font-bold text-white">0</span> número(s)
+        </div>
+        <div class="text-lg font-bold text-emerald-400">
+          Total: <span id="valor-total">R$ 0,00</span>
+        </div>
+      </div>
+      <button onclick="abrirModalCheckout()" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-6 py-3 rounded-lg transition">
+        Confirmar e Ir para WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Dados do Cliente -->
+  <div id="modal-checkout" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-40">
+    <div class="bg-slate-800 border border-slate-700 rounded-xl max-w-md w-full p-6">
+      <h3 class="text-lg font-bold mb-1">Finalizar Reserva</h3>
+      <p class="text-xs text-slate-400 mb-4">Preencha seus dados para vincular os números e enviar o comprovante via WhatsApp.</p>
+
+      <label class="block text-xs text-slate-300 mb-1">Seu Nome Completo</label>
+      <input id="cli-nome" type="text" placeholder="Ex: João Silva" class="w-full bg-slate-900 border border-slate-700 rounded p-2.5 text-sm mb-3">
+
+      <label class="block text-xs text-slate-300 mb-1">Seu WhatsApp (com DDD)</label>
+      <input id="cli-whats" type="tel" placeholder="Ex: 67999999999" class="w-full bg-slate-900 border border-slate-700 rounded p-2.5 text-sm mb-4">
+
+      <div class="flex gap-2 justify-end">
+        <button onclick="fecharModalCheckout()" class="px-4 py-2 text-sm text-slate-400 hover:text-white">Cancelar</button>
+        <button id="btn-confirmar-reserva" onclick="confirmarReserva()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-5 py-2 rounded text-sm">
+          Reservar e Abrir WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Painel do Operador -->
+  <div id="modal-admin" class="hidden fixed inset-0 bg-black/85 flex items-center justify-center p-4 z-50 overflow-y-auto">
+    <div class="bg-slate-800 border border-slate-700 rounded-xl max-w-3xl w-full p-6 my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-4">
+        <h3 class="text-lg font-bold text-emerald-400">Painel do Operador</h3>
+        <button onclick="toggleAdminModal()" class="text-slate-400 hover:text-white text-sm">Fechar [X]</button>
+      </div>
+
+      <!-- Login Admin -->
+      <div id="admin-login">
+        <input id="adm-email" type="email" placeholder="E-mail do operador" class="w-full bg-slate-900 border border-slate-700 rounded p-2.5 text-sm mb-3">
+        <input id="adm-pass" type="password" placeholder="Senha" class="w-full bg-slate-900 border border-slate-700 rounded p-2.5 text-sm mb-4">
+        <button onclick="fazerLogin()" class="w-full bg-emerald-500 text-slate-950 font-bold py-2.5 rounded text-sm">Entrar</button>
+      </div>
+
+      <!-- Conteúdo Logado -->
+      <div id="admin-painel" class="hidden space-y-6">
+        <!-- Criar Novo Produto -->
+        <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
+          <h4 class="font-bold text-sm mb-3 text-slate-200">Cadastrar Novo Produto</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="new-titulo" type="text" placeholder="Título do Produto" class="bg-slate-800 border border-slate-700 rounded p-2 text-sm">
+            <input id="new-valor" type="number" step="0.01" placeholder="Valor por número (Ex: 10.00)" class="bg-slate-800 border border-slate-700 rounded p-2 text-sm">
+            <input id="new-qtd" type="number" placeholder="Qtd de números (Ex: 100)" class="bg-slate-800 border border-slate-700 rounded p-2 text-sm">
+            <input id="new-img-file" type="file" accept="image/*" class="bg-slate-800 border border-slate-700 rounded p-1.5 text-xs text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500">
+          </div>
+          <input id="new-desc" type="text" placeholder="Descrição curta" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-sm mt-3">
+          <button id="btn-criar-produto" onclick="criarProduto()" class="mt-3 bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded text-xs font-bold">
+            Enviar Imagem e Criar Campanha
+          </button>
+        </div>
+
+        <!-- Gestão de Reservas e Pagamentos em Lote por Cliente -->
+        <div>
+          <div class="flex justify-between items-center mb-3">
+            <h4 class="font-bold text-sm text-slate-200">Reservas e Pagamentos por Cliente (Produto Atual)</h4>
+            <button onclick="carregarReservasAdmin()" class="text-xs text-emerald-400 underline">Atualizar Lista</button>
+          </div>
+          <div id="lista-reservas-admin" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // CONFIGURAÇÃO DO PROJETO
+    // ==========================================
+    const SUPABASE_URL = 'https://iaoizlicwwtvolndpebp.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_GfJJLV4hDTi6VhwpKXjG6Q_CuxO8aMs';
+    const WHATSAPP_OPERADOR = '5567992568389';
+    const STORAGE_BUCKET = 'produtos-imagens';
+
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let produtos = [];
+    let produtoAtual = null;
+    let numerosCache = [];
+    let selecionados = new Set();
+
+    window.onload = async () => {
+      await carregarProdutos();
+    };
+
+    async function carregarProdutos() {
+      const { data, error } = await sb.from('produtos').select('*').eq('ativo', true).order('criado_em', { ascending: false });
+      if (error) return console.error(error);
+      produtos = data || [];
+
+      const container = document.getElementById('lista-produtos');
+      container.innerHTML = '';
+
+      if (produtos.length === 0) {
+        container.innerHTML = '<p class="text-slate-400 text-sm">Nenhuma campanha ativa no momento.</p>';
+        return;
+      }
+
+      produtos.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-800 border border-slate-700 p-3 rounded-lg flex items-center gap-3 cursor-pointer hover:border-emerald-500 transition';
+        card.onclick = () => selecionarProduto(p);
+        card.innerHTML = `
+          <img src="${p.imagem_url}" class="w-16 h-16 rounded object-cover">
+          <div>
+            <h3 class="font-bold text-sm">${p.titulo}</h3>
+            <span class="text-xs text-emerald-400 font-semibold">R$ ${Number(p.valor_numero).toFixed(2).replace('.', ',')} / cota</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      selecionarProduto(produtos[0]);
+    }
+
+    async function selecionarProduto(produto) {
+      produtoAtual = produto;
+      selecionados.clear();
+      atualizarBarraCheckout();
+
+      document.getElementById('area-produto').classList.remove('hidden');
+      document.getElementById('prod-img').src = produto.imagem_url;
+      document.getElementById('prod-titulo').innerText = produto.titulo;
+      document.getElementById('prod-desc').innerText = produto.descricao || '';
+      document.getElementById('prod-valor').innerText = `R$ ${Number(produto.valor_numero).toFixed(2).replace('.', ',')}`;
+
+      await carregarNumeros();
+    }
+
+    async function carregarNumeros() {
+      const { data, error } = await sb
+        .from('numeros')
+        .select('*')
+        .eq('produto_id', produtoAtual.id)
+        .order('numero', { ascending: true });
+
+      if (error) return console.error(error);
+      numerosCache = data;
+      renderizarGrade();
+    }
+
+    function formatarNumero(num) {
+      const padLength = Math.max(2, String(produtoAtual.total_numeros - 1).length);
+      return String(num).padStart(padLength, '0');
+    }
+
+    function renderizarGrade() {
+      const grade = document.getElementById('grade-numeros');
+      grade.innerHTML = '';
+
+      numerosCache.forEach(item => {
+        const btn = document.createElement('button');
+        btn.innerText = formatarNumero(item.numero);
+        btn.className = 'py-2 rounded text-xs font-bold transition ';
+
+        if (item.status === 'pago') {
+          btn.className += 'bg-rose-600/80 text-white cursor-not-allowed opacity-75';
+          btn.disabled = true;
+          btn.title = `Pago - ${item.cliente_nome}`;
+        } else if (item.status === 'reservado') {
+          btn.className += 'bg-amber-500 text-slate-950 cursor-not-allowed';
+          btn.disabled = true;
+          btn.title = `Reservado - ${item.cliente_nome}`;
+        } else if (selecionados.has(item.numero)) {
+          btn.className += 'bg-emerald-500 text-slate-950 ring-2 ring-white';
+          btn.onclick = () => toggleNumero(item.numero);
+        } else {
+          btn.className += 'bg-slate-700 hover:bg-slate-600 text-slate-200';
+          btn.onclick = () => toggleNumero(item.numero);
+        }
+
+        grade.appendChild(btn);
+      });
+    }
+
+    function toggleNumero(num) {
+      if (selecionados.has(num)) {
+        selecionados.delete(num);
+      } else {
+        selecionados.add(num);
+      }
+      renderizarGrade();
+      atualizarBarraCheckout();
+    }
+
+    function selecionarAleatorio() {
+      const disponiveis = numerosCache.filter(n => n.status === 'disponivel' && !selecionados.has(n.numero));
+      if (disponiveis.length === 0) return alert('Não há mais números disponíveis.');
+      const sorteado = disponiveis[Math.floor(Math.random() * disponiveis.length)];
+      toggleNumero(sorteado.numero);
+    }
+
+    function atualizarBarraCheckout() {
+      const barra = document.getElementById('barra-checkout');
+      const qtd = selecionados.size;
+      if (qtd === 0) {
+        barra.classList.add('hidden');
+        return;
+      }
+      barra.classList.remove('hidden');
+      const total = qtd * Number(produtoAtual.valor_numero);
+      document.getElementById('qtd-selecionados').innerText = qtd;
+      document.getElementById('valor-total').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    function abrirModalCheckout() {
+      document.getElementById('modal-checkout').classList.remove('hidden');
+    }
+
+    function fecharModalCheckout() {
+      document.getElementById('modal-checkout').classList.add('hidden');
+    }
+
+    async function confirmarReserva() {
+      const nome = document.getElementById('cli-nome').value.trim();
+      const whats = document.getElementById('cli-whats').value.trim();
+
+      if (!nome || !whats) return alert('Informe seu nome e WhatsApp.');
+
+      const btn = document.getElementById('btn-confirmar-reserva');
+      btn.disabled = true;
+      btn.innerText = 'Processando...';
+
+      const listaNumeros = Array.from(selecionados).sort((a, b) => a - b);
+
+      const { data: sucesso, error } = await sb.rpc('reservar_numeros', {
+        p_produto_id: produtoAtual.id,
+        p_numeros: listaNumeros,
+        p_nome: nome,
+        p_whatsapp: whats
+      });
+
+      btn.disabled = false;
+      btn.innerText = 'Reservar e Abrir WhatsApp';
+
+      if (error || !sucesso) {
+        alert('Ops! Um ou mais números escolhidos acabaram de ser reservados por outro cliente. Atualizando grade...');
+        selecionados.clear();
+        atualizarBarraCheckout();
+        fecharModalCheckout();
+        await carregarNumeros();
+        return;
+      }
+
+      const total = (listaNumeros.length * Number(produtoAtual.valor_numero)).toFixed(2).replace('.', ',');
+      const numerosTexto = listaNumeros.map(n => formatarNumero(n)).join(', ');
+
+      const mensagem = `Olá! Acabei de reservar números no sistema:%0A%0A` +
+        `*Produto:* ${produtoAtual.titulo}%0A` +
+        `*Cliente:* ${nome}%0A` +
+        `*Quantidade:* ${listaNumeros.length} número(s)%0A` +
+        `*Números:* ${numerosTexto}%0A` +
+        `*Valor Total:* R$ ${total}%0A%0A` +
+        `Aguardo a chave Pix para envio do comprovante e baixa no sistema!`;
+
+      selecionados.clear();
+      atualizarBarraCheckout();
+      fecharModalCheckout();
+      await carregarNumeros();
+
+      window.open(`https://wa.me/${WHATSAPP_OPERADOR}?text=${mensagem}`, '_blank');
+    }
+
+    // ==========================================
+    // FUNÇÕES DO OPERADOR (ADMIN)
+    // ==========================================
+    async function toggleAdminModal() {
+      const modal = document.getElementById('modal-admin');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session) {
+          document.getElementById('admin-login').classList.add('hidden');
+          document.getElementById('admin-painel').classList.remove('hidden');
+          carregarReservasAdmin();
+        }
+      }
+    }
+
+    async function fazerLogin() {
+      const email = document.getElementById('adm-email').value;
+      const password = document.getElementById('adm-pass').value;
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return alert('Erro no login: ' + error.message);
+
+      document.getElementById('admin-login').classList.add('hidden');
+      document.getElementById('admin-painel').classList.remove('hidden');
+      carregarReservasAdmin();
+    }
+
+    async function uploadImagemProduto(arquivo) {
+      const extensao = (arquivo.name.split('.').pop() || 'jpg').toLowerCase();
+      const nomeArquivo = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extensao}`;
+
+      const { error: uploadError } = await sb.storage
+        .from(STORAGE_BUCKET)
+        .upload(nomeArquivo, arquivo, {
+          cacheControl: '3600',
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data: publicData } = sb.storage
+        .from(STORAGE_BUCKET)
+        .getPublicUrl(nomeArquivo);
+
+      return publicData.publicUrl;
+    }
+
+    async function criarProduto() {
+      const titulo = document.getElementById('new-titulo').value.trim();
+      const arquivo = document.getElementById('new-img-file').files[0];
+      const valor_numero = parseFloat(document.getElementById('new-valor').value);
+      const total_numeros = parseInt(document.getElementById('new-qtd').value);
+      const descricao = document.getElementById('new-desc').value.trim();
+
+      if (!titulo || !arquivo || !valor_numero || !total_numeros) {
+        return alert('Preencha título, imagem, valor e quantidade.');
+      }
+
+      const btn = document.getElementById('btn-criar-produto');
+      btn.disabled = true;
+      btn.innerText = 'Enviando imagem...';
+
+      try {
+        const imagem_url = await uploadImagemProduto(arquivo);
+
+        const { error } = await sb.from('produtos').insert([{
+          titulo, imagem_url, valor_numero, total_numeros, descricao
+        }]);
+
+        if (error) throw error;
+
+        document.getElementById('new-titulo').value = '';
+        document.getElementById('new-img-file').value = '';
+        document.getElementById('new-valor').value = '';
+        document.getElementById('new-qtd').value = '';
+        document.getElementById('new-desc').value = '';
+
+        alert('Imagem enviada e campanha criada com sucesso!');
+        await carregarProdutos();
+      } catch (err) {
+        alert('Erro ao criar campanha: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Enviar Imagem e Criar Campanha';
+      }
+    }
+
+    async function carregarReservasAdmin() {
+      if (!produtoAtual) return;
+      const { data, error } = await sb
+        .from('numeros')
+        .select('*')
+        .eq('produto_id', produtoAtual.id)
+        .neq('status', 'disponivel')
+        .order('numero', { ascending: true });
+
+      if (error) return console.error(error);
+
+      const container = document.getElementById('lista-reservas-admin');
+      container.innerHTML = '';
+
+      if (!data || data.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-400">Nenhuma reserva ou pagamento registrado ainda.</p>';
+        return;
+      }
+
+      // Agrupa por cliente + telefone para facilitar baixa em lote
+      const grupos = new Map();
+      data.forEach(item => {
+        const chave = `${item.cliente_nome || 'Sem nome'}__${item.cliente_whatsapp || ''}`;
+        if (!grupos.has(chave)) {
+          grupos.set(chave, {
+            nome: item.cliente_nome || 'Sem nome',
+            whatsapp: item.cliente_whatsapp || '',
+            itens: []
+          });
+        }
+        grupos.get(chave).itens.push(item);
+      });
+
+      grupos.forEach(grupo => {
+        const idsReservados = grupo.itens.filter(i => i.status === 'reservado').map(i => i.id);
+        const idsTodos = grupo.itens.map(i => i.id);
+        const valorGrupo = (grupo.itens.length * Number(produtoAtual.valor_numero)).toFixed(2).replace('.', ',');
+
+        const badgesHtml = grupo.itens.map(i => {
+          const cor = i.status === 'pago'
+            ? 'bg-rose-600 text-white'
+            : 'bg-amber-500 text-slate-950';
+          return `<span class="px-2 py-0.5 rounded text-xs font-bold ${cor}">#${formatarNumero(i.numero)} (${i.status === 'pago' ? 'Pago' : 'Reservado'})</span>`;
+        }).join(' ');
+
+        const card = document.createElement('div');
+        card.className = 'bg-slate-900 p-3 rounded-lg border border-slate-700 space-y-2';
+        card.innerHTML = `
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <span class="font-bold text-sm text-white">${grupo.nome}</span>
+              <span class="text-xs text-slate-400 ml-2">${grupo.whatsapp}</span>
+              <span class="text-xs text-emerald-400 font-semibold ml-2">(${grupo.itens.length} cota(s) • R$ ${valorGrupo})</span>
+            </div>
+            <div class="flex gap-2">
+              ${idsReservados.length > 0
+                ? `<button data-ids="${idsReservados.join(',')}" onclick="confirmarLote(this.dataset.ids)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded text-xs font-bold">Confirmar Pix do Cliente (${idsReservados.length})</button>`
+                : `<span class="text-xs text-emerald-400 font-semibold">Tudo Pago</span>`
+              }
+              <button data-ids="${idsTodos.join(',')}" onclick="liberarLote(this.dataset.ids)" class="bg-slate-700 hover:bg-red-600 text-white px-2.5 py-1 rounded text-xs">
+                Liberar Todos
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">${badgesHtml}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function confirmarLote(idsCsv) {
+      const ids = idsCsv.split(',').map(Number).filter(Boolean);
+      if (ids.length === 0) return;
+
+      const { error } = await sb
+        .from('numeros')
+        .update({ status: 'pago' })
+        .in('id', ids);
+
+      if (error) return alert('Erro ao confirmar Pix em lote: ' + error.message);
+
+      await carregarReservasAdmin();
+      await carregarNumeros();
+    }
+
+    async function liberarLote(idsCsv) {
+      const ids = idsCsv.split(',').map(Number).filter(Boolean);
+      if (ids.length === 0) return;
+
+      const { error } = await sb
+        .from('numeros')
+        .update({ status: 'disponivel', cliente_nome: null, cliente_whatsapp: null, reservado_em: null })
+        .in('id', ids);
+
+      if (error) return alert('Erro ao liberar números em lote: ' + error.message);
+
+      await carregarReservasAdmin();
+      await carregarNumeros();
+    }
+  </script>
+</body>
+</html>
