@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kelly Beauty Store — Campanha & Cotas</title>
+  <title>Kelly Beauty Store — Beleza que te faz brilhar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,13 +14,13 @@
     :root {
       --kb-bg: #FAF7F5;
       --kb-surface: #FFFFFF;
-      --kb-blush: #F7ECEE;
-      --kb-rose-soft: #EBD8DD;
-      --kb-border: #E5D2D7;
-      --kb-ink: #2B2126;
-      --kb-muted: #6E5B63;
-      --kb-wine: #8E4A60;
-      --kb-wine-dark: #72364A;
+      --kb-pink-soft: #F7DDE6;
+      --kb-pink-glow: #F2B6CE;
+      --kb-border: #E8D5DC;
+      --kb-ink: #1A1417;
+      --kb-muted: #6A5860;
+      --kb-wine: #A31C5B;
+      --kb-wine-dark: #821347;
     }
 
     body {
@@ -33,35 +33,43 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
-    .hero-panel {
-      background: linear-gradient(125deg, #FAF7F5 0%, #FAF7F5 52%, #F6EAED 52%, #EEDCE1 100%);
+    .hero-diagonal-kb {
+      background: linear-gradient(112deg, #FAF7F5 0%, #FAF7F5 54%, #F8E5EC 54%, #F2D2DF 100%);
     }
 
-    .hero-halo {
-      background: radial-gradient(circle at 35% 30%, #F5DCE2 0%, #E7C2CC 65%, #DFB3BF 100%);
+    .hero-aura-rosa {
+      background: radial-gradient(circle at 50% 50%, #F7C7DC 0%, #EE9EC2 68%, #E584B1 100%);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Cabeçalho Kelly Beauty Store -->
-  <header class="bg-white/95 backdrop-blur border-b border-[#E5D2D7] sticky top-0 z-20">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <a href="#vitrine-produtos" class="flex items-center gap-2.5 group">
-        <div class="w-10 h-10 rounded-full border border-[#8E4A60]/45 bg-[#FAF7F5] flex items-center justify-center font-editorial text-lg font-semibold text-[#8E4A60] tracking-tight group-hover:bg-[#F7ECEE] transition">
-          KB
+  <header class="bg-white border-b border-[#E8D5DC] sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <a href="#vitrine-produtos" class="flex items-center gap-2.5 group shrink-0">
+        <div class="relative w-11 h-11 rounded-full overflow-hidden border border-[#E8D5DC] bg-[#FDEAF2] flex items-center justify-center shrink-0">
+          <img
+            id="header-logo-img"
+            src="./logo-kelly-beauty.png"
+            alt="Logo Kelly Beauty Store"
+            onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
+            class="w-full h-full object-cover"
+          >
+          <span id="header-logo-fallback" class="hidden font-editorial text-sm font-bold text-[#A31C5B]">KB</span>
         </div>
-        <div class="leading-none">
-          <span class="font-editorial text-xl font-bold text-[#2B2126] tracking-tight block">Kelly Beauty</span>
-          <span class="text-[9px] font-bold tracking-[0.26em] text-[#8E4A60] uppercase block mt-0.5">STORE</span>
+        <div class="leading-tight">
+          <span class="font-editorial text-lg font-bold text-[#1A1417] block">Kelly</span>
+          <span class="font-editorial text-lg font-bold text-[#1A1417] block -mt-1.5">Beauty</span>
+          <span class="text-[8px] font-extrabold tracking-[0.25em] text-[#A31C5B] uppercase block -mt-0.5">STORE</span>
         </div>
       </a>
 
-      <nav class="flex items-center gap-2 sm:gap-4 text-xs font-medium text-[#5A4850]">
-        <a href="#vitrine-produtos" class="hover:text-[#8E4A60] transition">Produtos</a>
-        <a href="#sobre-marca" class="hidden sm:inline hover:text-[#8E4A60] transition">Sobre</a>
-        <a href="#vitrine-produtos" class="bg-[#8E4A60] hover:bg-[#72364A] text-white font-semibold px-3.5 py-2 rounded-full transition">
-          Escolher Cotas
+      <nav class="flex items-center gap-2 sm:gap-4 text-xs font-medium text-[#5B4A52]">
+        <a href="#vitrine-produtos" class="hover:text-[#A31C5B] transition">Produtos</a>
+        <a href="#sobre-marca" class="hover:text-[#A31C5B] transition">Sobre</a>
+        <a href="#vitrine-produtos" class="border border-[#DFC4CE] bg-white hover:bg-[#FAF7F5] text-[#1A1417] font-semibold px-3.5 py-2 rounded-full transition">
+          Cotas
         </a>
       </nav>
     </div>
@@ -69,43 +77,46 @@
 
   <main class="max-w-5xl w-full mx-auto px-4 pb-32 space-y-8 flex-1">
 
-    <!-- Hero Comercial Kelly Beauty -->
-    <section id="sobre-marca" class="hero-panel mt-4 rounded-3xl border border-[#E5D2D7] overflow-hidden shadow-sm">
+    <!-- Hero Comercial Kelly Beauty Store -->
+    <section id="sobre-marca" class="hero-diagonal-kb mt-4 rounded-3xl border border-[#E8D5DC] overflow-hidden shadow-sm">
       <div class="p-6 sm:p-10 md:flex md:items-center md:justify-between gap-8">
         <div class="md:w-3/5 space-y-4">
-          <p class="text-[11px] font-bold tracking-[0.22em] text-[#8E4A60] uppercase">
+          <p class="text-[11px] font-bold tracking-[0.22em] text-[#A31C5B] uppercase">
             SEU MOMENTO DE BELEZA
           </p>
 
-          <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-[#2B2126] leading-[1.05]">
+          <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-[#1A1417] leading-[1.04]">
             Realce sua beleza.<br>
-            <span class="italic font-semibold text-[#8E4A60]">Cuide de você.</span>
+            <span class="italic font-semibold text-[#A31C5B]">Cuide de você.</span>
           </h1>
 
-          <p class="text-sm sm:text-base text-[#6E5B63] max-w-md leading-relaxed">
-            Descubra produtos escolhidos para fazer parte da sua rotina, garanta suas cotas exclusivas e acompanhe tudo com praticidade.
+          <p class="text-sm sm:text-base text-[#6A5860] max-w-md leading-relaxed">
+            Descubra produtos escolhidos para fazer parte da sua rotina.
           </p>
 
           <div class="pt-1 flex flex-wrap items-center gap-3">
-            <a href="#vitrine-produtos" class="inline-flex items-center justify-center bg-[#8E4A60] hover:bg-[#72364A] text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-md shadow-sm transition">
+            <a href="#vitrine-produtos" class="inline-flex items-center justify-center bg-[#A31C5B] hover:bg-[#821347] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-md shadow-sm transition">
               Explorar produtos
             </a>
-            <span class="text-xs text-[#6E5B63]">
-              Toque em uma miniatura para abrir os números
-            </span>
           </div>
         </div>
 
-        <!-- Emblema Editorial Kelly Beauty -->
-        <div class="mt-8 md:mt-0 md:w-2/5 flex items-center justify-center">
-          <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-full hero-halo flex items-center justify-center shadow-inner">
-            <div class="bg-[#FBF6F7] border border-[#E8D2D8] px-7 py-5 rounded-sm shadow-md -rotate-2 text-center">
-              <span class="font-editorial text-3xl sm:text-4xl font-semibold text-[#8E4A60] leading-none block">
-                Kelly
-              </span>
-              <span class="font-editorial italic text-3xl sm:text-4xl font-semibold text-[#8E4A60] leading-tight block">
-                Beauty
-              </span>
+        <!-- Logo Circular em Destaque no Hero -->
+        <div class="mt-8 md:mt-0 md:w-2/5 flex flex-col items-center justify-center">
+          <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+            <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full hero-aura-rosa translate-y-2 opacity-90"></div>
+            <div class="absolute inset-0 flex items-center justify-center p-2">
+              <img
+                id="hero-logo-img"
+                src="./logo-kelly-beauty.png"
+                alt="Kelly Beauty Store — Beleza que te faz brilhar"
+                onerror="this.style.display='none'; document.getElementById('hero-logo-fallback').classList.remove('hidden');"
+                class="w-48 h-48 sm:w-56 sm:h-56 rounded-full object-cover shadow-xl border-2 border-white/80"
+              >
+              <div id="hero-logo-fallback" class="hidden w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-[#F9D5E5] border-4 border-[#141214] flex flex-col items-center justify-center text-center p-4 shadow-xl">
+                <span class="font-editorial text-3xl font-bold text-[#A31C5B]">Kelly Beauty</span>
+                <span class="text-[10px] font-bold tracking-widest uppercase text-[#141214] mt-1">Beleza que te faz brilhar</span>
+              </div>
             </div>
           </div>
         </div>
@@ -113,41 +124,41 @@
     </section>
 
     <!-- Vitrine em Miniatura: Destaques Kelly Beauty -->
-    <section id="vitrine-produtos" class="bg-white rounded-2xl border border-[#E5D2D7] p-4 sm:p-6 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#F1E4E8]">
+    <section id="vitrine-produtos" class="bg-white rounded-2xl border border-[#E8D5DC] p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#F3E6EB]">
         <div>
-          <p class="text-[10px] font-bold tracking-[0.2em] text-[#8E4A60] uppercase">DESTAQUES KELLY BEAUTY</p>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#2B2126] leading-tight">
+          <p class="text-[10px] font-bold tracking-[0.22em] text-[#6A5860] uppercase">DESTAQUES KELLY BEAUTY</p>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1A1417] leading-tight">
             Produtos Disponíveis
           </h2>
         </div>
-        <span id="contador-campanhas" class="text-xs font-medium text-[#6E5B63] bg-[#FAF7F5] border border-[#E5D2D7] px-3 py-1 rounded-full"></span>
+        <span id="contador-campanhas" class="text-xs font-semibold text-[#1A1417] bg-[#FAF7F5] border border-[#E8D5DC] px-3 py-1 rounded-full"></span>
       </div>
 
       <div id="lista-produtos" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
     </section>
 
     <!-- Tela do Produto Selecionado (abre ao clicar na miniatura) -->
-    <section id="area-produto" class="hidden bg-white rounded-2xl overflow-hidden border border-[#E5D2D7] shadow-lg">
-      <div class="flex items-center justify-between px-5 sm:px-6 py-3.5 bg-[#F7ECEE] border-b border-[#E5D2D7]">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#8E4A60]">Detalhes e Números do Produto</span>
-        <button onclick="fecharTelaProduto()" class="text-xs bg-white hover:bg-[#FAF7F5] text-[#2B2126] border border-[#DFC7CE] px-3 py-1 rounded-lg font-semibold transition">
+    <section id="area-produto" class="hidden bg-white rounded-2xl overflow-hidden border border-[#E8D5DC] shadow-lg">
+      <div class="flex items-center justify-between px-5 sm:px-6 py-3.5 bg-[#F8E5EC] border-b border-[#E8D5DC]">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#A31C5B]">Detalhes e Números do Produto</span>
+        <button onclick="fecharTelaProduto()" class="text-xs bg-white hover:bg-[#FAF7F5] text-[#1A1417] border border-[#DFC4CE] px-3 py-1 rounded-lg font-bold transition">
           Fechar Produto [X]
         </button>
       </div>
 
       <div class="md:flex">
         <!-- Galeria de Fotos do Produto -->
-        <div class="md:w-1/2 bg-[#FAF7F5] p-4 flex flex-col justify-between gap-3 border-b md:border-b-0 md:border-r border-[#E5D2D7]">
-          <div class="relative rounded-xl overflow-hidden bg-white border border-[#E5D2D7] h-64 md:h-72 flex items-center justify-center">
+        <div class="md:w-1/2 bg-[#FAF7F5] p-4 flex flex-col justify-between gap-3 border-b md:border-b-0 md:border-r border-[#E8D5DC]">
+          <div class="relative rounded-xl overflow-hidden bg-white border border-[#E8D5DC] h-64 md:h-72 flex items-center justify-center">
             <img id="prod-img" src="" alt="Produto" class="w-full h-full object-cover">
-            <button id="btn-foto-ant" onclick="mudarFoto(-1)" type="button" class="hidden absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-[#2B2126] border border-[#E5D2D7] w-8 h-8 rounded-full text-sm font-bold shadow">
+            <button id="btn-foto-ant" onclick="mudarFoto(-1)" type="button" class="hidden absolute left-2 top-1/2 -translate-y-1/2 bg-white/95 hover:bg-white text-[#1A1417] border border-[#E8D5DC] w-8 h-8 rounded-full text-sm font-bold shadow">
               ‹
             </button>
-            <button id="btn-foto-prox" onclick="mudarFoto(1)" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-[#2B2126] border border-[#E5D2D7] w-8 h-8 rounded-full text-sm font-bold shadow">
+            <button id="btn-foto-prox" onclick="mudarFoto(1)" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 bg-white/95 hover:bg-white text-[#1A1417] border border-[#E8D5DC] w-8 h-8 rounded-full text-sm font-bold shadow">
               ›
             </button>
-            <span id="contador-fotos" class="hidden absolute bottom-2 right-2 bg-[#2B2126]/85 text-white text-[10px] px-2.5 py-0.5 rounded-full font-semibold"></span>
+            <span id="contador-fotos" class="hidden absolute bottom-2 right-2 bg-[#1A1417]/85 text-white text-[10px] px-2.5 py-0.5 rounded-full font-semibold"></span>
           </div>
           <div id="galeria-miniaturas" class="flex gap-2 overflow-x-auto pb-1"></div>
         </div>
@@ -156,38 +167,38 @@
         <div class="p-6 flex flex-col justify-between md:w-1/2 space-y-4">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span id="prod-badge-status" class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-[#F7ECEE] text-[#8E4A60] border border-[#E2C9D0]">
+              <span id="prod-badge-status" class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-[#F8E5EC] text-[#A31C5B] border border-[#E6C2D0]">
                 CAMPANHA ATIVA
               </span>
-              <span id="prod-total-info" class="text-xs text-[#6E5B63]"></span>
+              <span id="prod-total-info" class="text-xs text-[#6A5860]"></span>
             </div>
-            <h2 id="prod-titulo" class="font-editorial text-3xl font-bold text-[#2B2126] mb-2 leading-tight"></h2>
-            <p id="prod-desc" class="text-[#6E5B63] text-sm leading-relaxed"></p>
+            <h2 id="prod-titulo" class="font-editorial text-3xl font-bold text-[#1A1417] mb-2 leading-tight"></h2>
+            <p id="prod-desc" class="text-[#6A5860] text-sm leading-relaxed"></p>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
-            <div class="bg-[#FAF7F5] p-3.5 rounded-xl border border-[#E5D2D7]">
-              <span class="text-[11px] text-[#6E5B63] uppercase font-semibold block">Valor da Cota</span>
-              <div id="prod-valor" class="text-xl font-extrabold text-[#8E4A60] mt-0.5"></div>
+            <div class="bg-[#FAF7F5] p-3.5 rounded-xl border border-[#E8D5DC]">
+              <span class="text-[11px] text-[#6A5860] uppercase font-bold block">Valor da Cota</span>
+              <div id="prod-valor" class="text-xl font-extrabold text-[#A31C5B] mt-0.5"></div>
             </div>
-            <div class="bg-[#FAF7F5] p-3.5 rounded-xl border border-[#E5D2D7]">
-              <span class="text-[11px] text-[#6E5B63] uppercase font-semibold block">Quantidade Restante</span>
-              <div id="prod-restantes" class="text-xl font-extrabold text-[#2B2126] mt-0.5"></div>
+            <div class="bg-[#FAF7F5] p-3.5 rounded-xl border border-[#E8D5DC]">
+              <span class="text-[11px] text-[#6A5860] uppercase font-bold block">Quantidade Restante</span>
+              <div id="prod-restantes" class="text-xl font-extrabold text-[#1A1417] mt-0.5"></div>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Legenda, Controles e Grade de Números -->
-      <div class="p-6 border-t border-[#E5D2D7]">
+      <div class="p-6 border-t border-[#E8D5DC]">
         <div class="flex flex-wrap gap-4 justify-between items-center mb-4">
-          <div class="flex flex-wrap gap-3 text-xs text-[#5A4850] font-medium">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#F3ECEE] border border-[#D8C2C8] inline-block"></span> Livre</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#8E4A60] inline-block"></span> Selecionado</span>
+          <div class="flex flex-wrap gap-3 text-xs text-[#1A1417] font-medium">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#FAF7F5] border border-[#DFC4CE] inline-block"></span> Livre</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#A31C5B] inline-block"></span> Selecionado</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Reservado</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span> Pago</span>
           </div>
-          <button id="btn-aleatorio" onclick="selecionarAleatorio()" class="text-xs bg-[#F7ECEE] hover:bg-[#EEDCE1] text-[#8E4A60] border border-[#DFC5CC] px-3.5 py-2 rounded-lg font-bold transition">
+          <button id="btn-aleatorio" onclick="selecionarAleatorio()" class="text-xs bg-[#F8E5EC] hover:bg-[#F2D2DF] text-[#A31C5B] border border-[#E6C2D0] px-3.5 py-2 rounded-lg font-bold transition">
             +1 Número Aleatório
           </button>
         </div>
@@ -203,42 +214,44 @@
   </main>
 
   <!-- Rodapé Kelly Beauty Store -->
-  <footer class="bg-white border-t border-[#E5D2D7] py-5 px-4 text-center text-xs text-[#6E5B63]">
-    <span class="font-editorial font-bold text-base text-[#8E4A60]">Kelly Beauty Store</span> — Realce sua beleza. Cuide de você.
+  <footer class="bg-white border-t border-[#E8D5DC] py-5 px-4 text-center text-xs text-[#6A5860]">
+    <span class="font-editorial font-bold text-base text-[#A31C5B]">Kelly Beauty Store</span>
+    <span class="mx-1.5 text-[#1A1417]">•</span>
+    <span>Beleza que te faz brilhar</span>
   </footer>
 
   <!-- Barra Flutuante de Checkout -->
-  <div id="barra-checkout" class="hidden fixed bottom-0 left-0 right-0 bg-white border-t border-[#8E4A60]/35 p-4 shadow-2xl z-30">
+  <div id="barra-checkout" class="hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-[#A31C5B] p-4 shadow-2xl z-30">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
       <div>
-        <div class="text-sm text-[#5A4850]">
-          Selecionados: <span id="qtd-selecionados" class="font-bold text-[#2B2126]">0</span> número(s)
+        <div class="text-sm text-[#5B4A52]">
+          Selecionados: <span id="qtd-selecionados" class="font-bold text-[#1A1417]">0</span> número(s)
         </div>
-        <div class="text-lg font-extrabold text-[#8E4A60]">
+        <div class="text-lg font-extrabold text-[#A31C5B]">
           Total: <span id="valor-total">R$ 0,00</span>
         </div>
       </div>
-      <button onclick="abrirModalCheckout()" class="w-full sm:w-auto bg-[#8E4A60] hover:bg-[#72364A] text-white font-bold px-6 py-3 rounded-lg transition shadow-sm">
+      <button onclick="abrirModalCheckout()" class="w-full sm:w-auto bg-[#A31C5B] hover:bg-[#821347] text-white font-bold px-6 py-3 rounded-xl transition shadow-sm">
         Confirmar e Gerar Pix
       </button>
     </div>
   </div>
 
   <!-- Modal Dados do Cliente -->
-  <div id="modal-checkout" class="hidden fixed inset-0 bg-[#2B2126]/70 backdrop-blur-[2px] flex items-center justify-center p-4 z-40">
-    <div class="bg-white border border-[#E5D2D7] rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <h3 class="font-editorial text-2xl font-bold text-[#2B2126] mb-1">Finalizar Reserva</h3>
-      <p class="text-xs text-[#6E5B63] mb-4">Preencha seus dados para reservar os números e gerar o QR Code Pix.</p>
+  <div id="modal-checkout" class="hidden fixed inset-0 bg-[#1A1417]/70 backdrop-blur-[2px] flex items-center justify-center p-4 z-40">
+    <div class="bg-white border border-[#E8D5DC] rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="font-editorial text-2xl font-bold text-[#1A1417] mb-1">Finalizar Reserva</h3>
+      <p class="text-xs text-[#6A5860] mb-4">Preencha seus dados para reservar os números e gerar o QR Code Pix.</p>
 
-      <label class="block text-xs font-semibold text-[#2B2126] mb-1">Seu Nome Completo</label>
-      <input id="cli-nome" type="text" placeholder="Ex: Maria Silva" class="w-full bg-[#FAF7F5] border border-[#DFC7CE] rounded-lg p-2.5 text-sm text-[#2B2126] mb-3 focus:outline-none focus:border-[#8E4A60]">
+      <label class="block text-xs font-bold text-[#1A1417] mb-1">Seu Nome Completo</label>
+      <input id="cli-nome" type="text" placeholder="Ex: Maria Silva" class="w-full bg-[#FAF7F5] border border-[#E8D5DC] rounded-lg p-2.5 text-sm text-[#1A1417] mb-3 focus:outline-none focus:border-[#A31C5B]">
 
-      <label class="block text-xs font-semibold text-[#2B2126] mb-1">Seu WhatsApp (com DDD)</label>
-      <input id="cli-whats" type="tel" placeholder="Ex: 67999999999" class="w-full bg-[#FAF7F5] border border-[#DFC7CE] rounded-lg p-2.5 text-sm text-[#2B2126] mb-4 focus:outline-none focus:border-[#8E4A60]">
+      <label class="block text-xs font-bold text-[#1A1417] mb-1">Seu WhatsApp (com DDD)</label>
+      <input id="cli-whats" type="tel" placeholder="Ex: 67999999999" class="w-full bg-[#FAF7F5] border border-[#E8D5DC] rounded-lg p-2.5 text-sm text-[#1A1417] mb-4 focus:outline-none focus:border-[#A31C5B]">
 
       <div class="flex gap-2 justify-end">
-        <button onclick="fecharModalCheckout()" class="px-4 py-2 text-sm text-[#6E5B63] hover:text-[#2B2126]">Cancelar</button>
-        <button id="btn-confirmar-reserva" onclick="confirmarReserva()" class="bg-[#8E4A60] hover:bg-[#72364A] text-white font-bold px-5 py-2.5 rounded-lg text-sm transition">
+        <button onclick="fecharModalCheckout()" class="px-4 py-2 text-sm text-[#6A5860] hover:text-[#1A1417]">Cancelar</button>
+        <button id="btn-confirmar-reserva" onclick="confirmarReserva()" class="bg-[#A31C5B] hover:bg-[#821347] text-white font-bold px-5 py-2.5 rounded-lg text-sm transition">
           Confirmar e Gerar QR Code
         </button>
       </div>
@@ -246,56 +259,56 @@
   </div>
 
   <!-- Modal QR Code Pix -->
-  <div id="modal-pix" class="hidden fixed inset-0 bg-[#2B2126]/75 backdrop-blur-[2px] flex items-center justify-center p-4 z-50 overflow-y-auto">
-    <div class="bg-white border border-[#E5D2D7] rounded-2xl max-w-md w-full p-6 my-8 space-y-4 shadow-2xl">
-      <div class="flex justify-between items-center border-b border-[#F1E4E8] pb-3">
+  <div id="modal-pix" class="hidden fixed inset-0 bg-[#1A1417]/75 backdrop-blur-[2px] flex items-center justify-center p-4 z-50 overflow-y-auto">
+    <div class="bg-white border border-[#E8D5DC] rounded-2xl max-w-md w-full p-6 my-8 space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center border-b border-[#F3E6EB] pb-3">
         <div>
-          <h3 class="font-editorial text-2xl font-bold text-[#8E4A60] leading-none">Pagamento via Pix</h3>
-          <p class="text-xs text-[#6E5B63] mt-1">Escaneie o QR Code ou use o Pix Copia e Cola</p>
+          <h3 class="font-editorial text-2xl font-bold text-[#A31C5B] leading-none">Pagamento via Pix</h3>
+          <p class="text-xs text-[#6A5860] mt-1">Escaneie o QR Code ou use o Pix Copia e Cola</p>
         </div>
-        <button onclick="fecharModalPix()" class="text-[#6E5B63] hover:text-[#2B2126] text-xs font-semibold bg-[#FAF7F5] border border-[#E5D2D7] px-2.5 py-1 rounded">
+        <button onclick="fecharModalPix()" class="text-[#1A1417] hover:text-[#A31C5B] text-xs font-bold bg-[#FAF7F5] border border-[#E8D5DC] px-2.5 py-1 rounded">
           Fechar [X]
         </button>
       </div>
 
-      <div class="bg-[#FAF7F5] rounded-xl p-3.5 border border-[#E5D2D7] text-xs space-y-1.5">
+      <div class="bg-[#FAF7F5] rounded-xl p-3.5 border border-[#E8D5DC] text-xs space-y-1.5">
         <div class="flex justify-between">
-          <span class="text-[#6E5B63]">Recebedor:</span>
-          <span class="font-bold text-[#2B2126]">Edilson Santos</span>
+          <span class="text-[#6A5860]">Recebedor:</span>
+          <span class="font-bold text-[#1A1417]">Edilson Santos</span>
         </div>
         <div class="flex justify-between">
-          <span class="text-[#6E5B63]">Campanha:</span>
-          <span id="pix-resumo-produto" class="font-bold text-[#2B2126]"></span>
+          <span class="text-[#6A5860]">Campanha:</span>
+          <span id="pix-resumo-produto" class="font-bold text-[#1A1417]"></span>
         </div>
         <div class="flex justify-between">
-          <span class="text-[#6E5B63]">Números:</span>
-          <span id="pix-resumo-numeros" class="font-bold text-[#8E4A60] text-right max-w-[65%]"></span>
+          <span class="text-[#6A5860]">Números:</span>
+          <span id="pix-resumo-numeros" class="font-bold text-[#A31C5B] text-right max-w-[65%]"></span>
         </div>
-        <div class="flex justify-between pt-1.5 border-t border-[#E5D2D7] text-sm">
-          <span class="text-[#2B2126] font-bold">Valor Total:</span>
-          <span id="pix-resumo-valor" class="font-extrabold text-[#8E4A60]"></span>
+        <div class="flex justify-between pt-1.5 border-t border-[#E8D5DC] text-sm">
+          <span class="text-[#1A1417] font-bold">Valor Total:</span>
+          <span id="pix-resumo-valor" class="font-extrabold text-[#A31C5B]"></span>
         </div>
       </div>
 
-      <div class="flex flex-col items-center justify-center bg-white border border-[#E5D2D7] p-4 rounded-xl">
+      <div class="flex flex-col items-center justify-center bg-white border border-[#E8D5DC] p-4 rounded-xl">
         <div id="qrcode-container"></div>
       </div>
 
       <div>
-        <label class="block text-[11px] font-semibold text-[#6E5B63] mb-1">Pix Copia e Cola</label>
+        <label class="block text-[11px] font-semibold text-[#6A5860] mb-1">Pix Copia e Cola</label>
         <div class="flex gap-2">
-          <input id="pix-copia-cola" type="text" readonly class="w-full bg-[#FAF7F5] border border-[#DFC7CE] rounded-lg p-2 text-xs text-[#2B2126]">
-          <button onclick="copiarPix()" class="bg-[#2B2126] hover:bg-[#413239] text-white px-3.5 py-2 rounded-lg text-xs font-bold shrink-0 transition">
+          <input id="pix-copia-cola" type="text" readonly class="w-full bg-[#FAF7F5] border border-[#E8D5DC] rounded-lg p-2 text-xs text-[#1A1417]">
+          <button onclick="copiarPix()" class="bg-[#1A1417] hover:bg-[#32272D] text-white px-3.5 py-2 rounded-lg text-xs font-bold shrink-0 transition">
             Copiar
           </button>
         </div>
       </div>
 
       <div class="space-y-2 pt-1">
-        <button id="btn-enviar-whats-pix" onclick="enviarComprovanteWhatsApp()" class="w-full bg-[#8E4A60] hover:bg-[#72364A] text-white font-extrabold py-3 rounded-xl text-sm transition">
+        <button id="btn-enviar-whats-pix" onclick="enviarComprovanteWhatsApp()" class="w-full bg-[#A31C5B] hover:bg-[#821347] text-white font-extrabold py-3 rounded-xl text-sm transition">
           Enviar Resumo e Comprovante no WhatsApp
         </button>
-        <p class="text-[11px] text-[#6E5B63] text-center">
+        <p class="text-[11px] text-[#6A5860] text-center">
           Após o pagamento, o operador confirmará o Pix no sistema.
         </p>
       </div>
@@ -306,6 +319,9 @@
     const SUPABASE_URL = 'https://iaoizlicwwtvolndpebp.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_GfJJLV4hDTi6VhwpKXjG6Q_CuxO8aMs';
     const WHATSAPP_OPERADOR = '5567992568389';
+
+    // Coloque a imagem da logo na raiz do repositório com este nome: ./logo-kelly-beauty.png
+    const LOGO_OFICIAL_URL = './logo-kelly-beauty.png';
 
     const PIX_CHAVE = '54259959115';
     const PIX_RECEBEDOR = 'EDILSON SANTOS';
@@ -321,7 +337,15 @@
     let selecionados = new Set();
     let ultimaReservaWhatsAppUrl = '';
 
+    function aplicarLogoOficial() {
+      const headerLogo = document.getElementById('header-logo-img');
+      const heroLogo = document.getElementById('hero-logo-img');
+      if (headerLogo) headerLogo.src = LOGO_OFICIAL_URL;
+      if (heroLogo) heroLogo.src = LOGO_OFICIAL_URL;
+    }
+
     window.onload = async () => {
+      aplicarLogoOficial();
       await carregarProdutos();
     };
 
@@ -357,7 +381,7 @@
 
       if (produtos.length === 0) {
         contador.innerText = '0 campanhas';
-        container.innerHTML = '<p class="text-[#6E5B63] text-sm col-span-full py-4">Nenhum produto lançado no momento em Kelly Beauty Store.</p>';
+        container.innerHTML = '<p class="text-[#6A5860] text-sm col-span-full py-4">Nenhum produto lançado no momento em Kelly Beauty Store.</p>';
         document.getElementById('area-produto').classList.add('hidden');
         produtoAtual = null;
         return;
@@ -383,31 +407,31 @@
         const infoNum = contagemPorProduto[p.id] || { total: p.total_numeros, disponiveis: p.total_numeros };
         const selecionado = produtoAtual && produtoAtual.id === p.id;
         const fotos = obterFotosProduto(p);
-        const capa = fotos[0] || '';
+        const capa = fotos[0] || LOGO_OFICIAL_URL;
 
         const card = document.createElement('div');
         card.className = `bg-[#FAF7F5] rounded-xl overflow-hidden border transition flex flex-col justify-between cursor-pointer ${
-          selecionado ? 'border-[#8E4A60] ring-2 ring-[#8E4A60]/30 bg-white' : 'border-[#E5D2D7] hover:border-[#8E4A60]/70 hover:bg-white'
+          selecionado ? 'border-[#A31C5B] ring-2 ring-[#A31C5B]/25 bg-white' : 'border-[#E8D5DC] hover:border-[#A31C5B] hover:bg-white'
         }`;
         card.onclick = () => selecionarProduto(p, true, false);
 
         card.innerHTML = `
           <div>
-            <div class="relative h-28 bg-white border-b border-[#EFE2E6]">
+            <div class="relative h-28 bg-white border-b border-[#F3E6EB]">
               <img src="${capa}" alt="${p.titulo}" class="w-full h-full object-cover">
               <span class="absolute top-1.5 right-1.5 text-[10px] font-bold px-2 py-0.5 rounded ${
-                ativa ? 'bg-[#8E4A60] text-white' : 'bg-amber-400 text-[#2B2126]'
+                ativa ? 'bg-[#A31C5B] text-white' : 'bg-amber-400 text-[#1A1417]'
               }">${ativa ? 'ATIVA' : 'CONCLUÍDA'}</span>
               ${fotos.length > 1
-                ? `<span class="absolute bottom-1.5 left-1.5 bg-[#2B2126]/80 text-white text-[10px] px-1.5 py-0.5 rounded font-semibold">${fotos.length} fotos</span>`
+                ? `<span class="absolute bottom-1.5 left-1.5 bg-[#1A1417]/85 text-white text-[10px] px-1.5 py-0.5 rounded font-semibold">${fotos.length} fotos</span>`
                 : ''
               }
             </div>
             <div class="p-2.5">
-              <h3 class="font-bold text-xs sm:text-sm text-[#2B2126] line-clamp-1">${p.titulo}</h3>
+              <h3 class="font-bold text-xs sm:text-sm text-[#1A1417] line-clamp-1">${p.titulo}</h3>
               <div class="mt-1.5 flex items-center justify-between text-[11px]">
-                <span class="font-extrabold text-[#8E4A60]">${formatarMoeda(p.valor_numero)}</span>
-                <span class="font-bold text-[#5A4850]">${infoNum.disponiveis} rest.</span>
+                <span class="font-extrabold text-[#A31C5B]">${formatarMoeda(p.valor_numero)}</span>
+                <span class="font-bold text-[#6A5860]">${infoNum.disponiveis} rest.</span>
               </div>
             </div>
           </div>
@@ -452,7 +476,7 @@
       const badge = document.getElementById('prod-badge-status');
       badge.innerText = ativa ? 'CAMPANHA ATIVA' : 'CAMPANHA CONCLUÍDA';
       badge.className = ativa
-        ? 'text-[11px] font-bold px-2.5 py-0.5 rounded bg-[#F7ECEE] text-[#8E4A60] border border-[#E2C9D0]'
+        ? 'text-[11px] font-bold px-2.5 py-0.5 rounded bg-[#F8E5EC] text-[#A31C5B] border border-[#E6C2D0]'
         : 'text-[11px] font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300';
 
       document.getElementById('aviso-concluida').classList.toggle('hidden', ativa);
@@ -479,7 +503,7 @@
       const contador = document.getElementById('contador-fotos');
       const miniaturas = document.getElementById('galeria-miniaturas');
 
-      imgPrincipal.src = fotosProdutoAtual[indiceFotoAtual] || '';
+      imgPrincipal.src = fotosProdutoAtual[indiceFotoAtual] || LOGO_OFICIAL_URL;
       miniaturas.innerHTML = '';
 
       const variasFotos = fotosProdutoAtual.length > 1;
@@ -498,7 +522,7 @@
             renderizarGaleriaProduto();
           };
           thumb.className = `w-14 h-14 rounded-lg object-cover cursor-pointer shrink-0 border-2 transition ${
-            idx === indiceFotoAtual ? 'border-[#8E4A60]' : 'border-[#E5D2D7] opacity-70 hover:opacity-100'
+            idx === indiceFotoAtual ? 'border-[#A31C5B]' : 'border-[#E8D5DC] opacity-70 hover:opacity-100'
           }`;
           miniaturas.appendChild(thumb);
         });
@@ -549,17 +573,17 @@
           btn.disabled = true;
           btn.title = `Pago - ${item.cliente_nome}`;
         } else if (item.status === 'reservado') {
-          btn.className += 'bg-amber-400 text-[#2B2126] cursor-not-allowed';
+          btn.className += 'bg-amber-400 text-[#1A1417] cursor-not-allowed';
           btn.disabled = true;
           btn.title = `Reservado - ${item.cliente_nome}`;
         } else if (!ativa) {
-          btn.className += 'bg-[#FAF7F5] text-[#9B8A91] border border-[#E5D2D7] cursor-not-allowed';
+          btn.className += 'bg-[#FAF7F5] text-[#9A8991] border border-[#E8D5DC] cursor-not-allowed';
           btn.disabled = true;
         } else if (selecionados.has(item.numero)) {
-          btn.className += 'bg-[#8E4A60] text-white ring-2 ring-[#E8C8D1]';
+          btn.className += 'bg-[#A31C5B] text-white ring-2 ring-[#F7C7DC]';
           btn.onclick = () => toggleNumero(item.numero);
         } else {
-          btn.className += 'bg-[#FAF7F5] hover:bg-[#F7ECEE] text-[#2B2126] border border-[#DFC7CE]';
+          btn.className += 'bg-[#FAF7F5] hover:bg-[#F8E5EC] text-[#1A1417] border border-[#E8D5DC]';
           btn.onclick = () => toggleNumero(item.numero);
         }
 
